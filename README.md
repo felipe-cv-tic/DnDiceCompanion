@@ -26,6 +26,19 @@ Cada acció mostra un missatge a la pantalla.
 
 Cada llista té un **Adapter**, que omple la llista amb les dades, i un **Holder**, que guarda les vistes de cada fila perquè es puguin reutilitzar.
 
+## Filtres de màgies i armes
+
+A sota de les llistes de màgies i d'armes hi ha un cercador. Mentre escrius, la llista només mostra els elements que tenen el text:
+
+- **Màgies:** al **nom** o al **nivell** (per exemple «foc» o «nivell 3»).
+- **Armes:** al **nom** o al **tipus** (per exemple «escut» o «marcial»).
+
+Com funciona:
+
+- **ViewModel** (`MagiesViewModel` i `ArmesViewModel`): guarda la llista completa i el text del filtre. Afegir, modificar, eliminar i filtrar passen pel ViewModel, i la llista no es perd en girar el mòbil.
+- **LiveData** (`magies` i `armes`): és la llista ja filtrada. El fragment l'observa i la passa a l'Adapter amb `updateList`.
+- El filtre sempre parteix de la llista completa, així que en esborrar el text tornen a sortir tots els elements.
+
 ## Login i registre
 
 Després de l'ajuda, l'app obre el Login. El login i el registre comproven les dades abans de continuar: camps buits, correu amb @, telèfon de 9 dígits, contrasenya segura i confirmació igual.
@@ -39,4 +52,6 @@ Després de l'ajuda, l'app obre el Login. El login i el registre comproven les d
 - Mode fosc i mode d'alt contrast a les preferències.
 - Botó per obrir la configuració de TalkBack.
 - Totes les icones tenen una descripció per als lectors de pantalla.
+- El cercador té un text d'ajuda que els lectors de pantalla llegeixen.
+
 

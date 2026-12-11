@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 /** Adapter de la llista de màgies. */
 class MagiaAdapter(
-    private val items: MutableList<MagiaItem>,
+    private var items: List<MagiaItem>,
     private val onItemClick: (MagiaItem) -> Unit,
     private val onEditClick: (MagiaItem) -> Unit,
     private val onDeleteClick: (MagiaItem) -> Unit
@@ -65,4 +65,10 @@ class MagiaAdapter(
     }
 
     override fun getItemCount(): Int = items.size
+
+    fun updateList(newList: List<MagiaItem>) {
+        items = newList
+        notifyDataSetChanged()
+    }
 }
+
