@@ -8,12 +8,14 @@ class MagiesViewModel : ViewModel() {
 
     private val llistaCompleta = mutableListOf<MagiaItem>()
     private var textFiltre = ""
+    private var carregat = false
 
     private val _magies = MutableLiveData<List<MagiaItem>>(emptyList())
     val magies: LiveData<List<MagiaItem>> = _magies
 
     fun carregar(inicials: List<MagiaItem>) {
-        if (llistaCompleta.isEmpty()) {
+        if (!carregat) {
+            carregat = true
             llistaCompleta.addAll(inicials)
             aplicarFiltre()
         }
@@ -31,8 +33,8 @@ class MagiesViewModel : ViewModel() {
         aplicarFiltre()
     }
 
-    fun modificar(magia: MagiaItem, nouNom: String) {
-        magia.name = nouNom
+    fun modificar(id: String, nouNom: String) {
+        llistaCompleta.find { it.id == id }?.name = nouNom
         aplicarFiltre()
     }
 

@@ -40,15 +40,7 @@ class CharacterListFragment : Fragment(R.layout.fragment_character_list) {
                 (requireActivity() as MainActivity).obrirPantalla(CharacterFragment.newInstance(item.name))
             },
             onEditClick = { item ->
-                dialegModificarNom(item.name) { nouNom ->
-                    val pos = charactersList.indexOf(item)
-                    if (pos != -1) {
-                        item.name = nouNom
-                        adapter.notifyItemChanged(pos)
-                        Log.d("CharacterListFragment", "Modificat personatge: ${item.name}")
-                        Toast.makeText(requireContext(), getString(R.string.toast_modificat, item.name), Toast.LENGTH_SHORT).show()
-                    }
-                }
+                DialegModificar.newInstance(item.id, item.name).show(childFragmentManager, "DialegModificar")
             },
             onDeleteClick = { item ->
                 val pos = charactersList.indexOf(item)
@@ -62,6 +54,16 @@ class CharacterListFragment : Fragment(R.layout.fragment_character_list) {
         )
 
         recyclerView.adapter = adapter
+
+        childFragmentManager.setFragmentResultListener(DialegModificar.RESULTAT, viewLifecycleOwner) { _, resultat ->
+            val pos = charactersList.indexOfFirst { it.id == resultat.getString("id") }
+            if (pos != -1) {
+                charactersList[pos].name = resultat.getString("nom") ?: return@setFragmentResultListener
+                adapter.notifyItemChanged(pos)
+                Log.d("CharacterListFragment", "Modificat personatge: ${charactersList[pos].name}")
+                Toast.makeText(requireContext(), getString(R.string.toast_modificat, charactersList[pos].name), Toast.LENGTH_SHORT).show()
+            }
+        }
 
         view.findViewById<FloatingActionButton>(R.id.AddCharacter)?.setOnClickListener {
             val newChar = CharacterItem(

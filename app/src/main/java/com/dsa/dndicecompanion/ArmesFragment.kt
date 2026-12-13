@@ -6,7 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -14,7 +14,7 @@ import com.google.android.material.textfield.TextInputEditText
 
 class ArmesFragment : Fragment(R.layout.fragment_armes) {
 
-    private val viewModel: ArmesViewModel by viewModels()
+    private val viewModel: ArmesViewModel by activityViewModels()
 
     private lateinit var adapter: ArmaAdapter
 
@@ -38,11 +38,7 @@ class ArmesFragment : Fragment(R.layout.fragment_armes) {
                 Log.d("ArmesFragment", "Seleccionada arma: ${item.name}")
             },
             onEditClick = { item ->
-                dialegModificarNom(item.name) { nouNom ->
-                    viewModel.modificar(item, nouNom)
-                    Log.d("ArmesFragment", "Modificada arma: ${item.name}")
-                    Toast.makeText(requireContext(), getString(R.string.toast_modificada, item.name), Toast.LENGTH_SHORT).show()
-                }
+                DialegModificar.newInstance(item.id, item.name).show(childFragmentManager, "DialegModificar")
             },
             onDeleteClick = { item ->
                 viewModel.eliminar(item)
@@ -53,10 +49,19 @@ class ArmesFragment : Fragment(R.layout.fragment_armes) {
 
         recyclerView.adapter = adapter
 
+        childFragmentManager.setFragmentResultListener(DialegModificar.RESULTAT, viewLifecycleOwner) { _, resultat ->
+            val id = resultat.getString("id") ?: return@setFragmentResultListener
+            val nouNom = resultat.getString("nom") ?: return@setFragmentResultListener
+            viewModel.modificar(id, nouNom)
+            Log.d("ArmesFragment", "Modificada arma: $nouNom")
+            Toast.makeText(requireContext(), getString(R.string.toast_modificada, nouNom), Toast.LENGTH_SHORT).show()
+        }
+
         viewModel.armes.observe(viewLifecycleOwner) { armes ->
             adapter.updateList(armes)
         }
 
+        viewModel.filtrar("")
         view.findViewById<TextInputEditText>(R.id.et_search_armes).doOnTextChanged { text, _, _, _ ->
             viewModel.filtrar(text.toString())
         }

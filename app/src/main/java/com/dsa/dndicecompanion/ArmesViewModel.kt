@@ -8,12 +8,14 @@ class ArmesViewModel : ViewModel() {
 
     private val llistaCompleta = mutableListOf<ArmaItem>()
     private var textFiltre = ""
+    private var carregat = false
 
     private val _armes = MutableLiveData<List<ArmaItem>>(emptyList())
     val armes: LiveData<List<ArmaItem>> = _armes
 
     fun carregar(inicials: List<ArmaItem>) {
-        if (llistaCompleta.isEmpty()) {
+        if (!carregat) {
+            carregat = true
             llistaCompleta.addAll(inicials)
             aplicarFiltre()
         }
@@ -31,8 +33,8 @@ class ArmesViewModel : ViewModel() {
         aplicarFiltre()
     }
 
-    fun modificar(arma: ArmaItem, nouNom: String) {
-        arma.name = nouNom
+    fun modificar(id: String, nouNom: String) {
+        llistaCompleta.find { it.id == id }?.name = nouNom
         aplicarFiltre()
     }
 

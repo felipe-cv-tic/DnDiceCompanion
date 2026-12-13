@@ -35,7 +35,8 @@ A sota de les llistes de màgies i d'armes hi ha un cercador. Mentre escrius, la
 
 Com funciona:
 
-- **ViewModel** (`MagiesViewModel` i `ArmesViewModel`): guarda la llista completa i el text del filtre. Afegir, modificar, eliminar i filtrar passen pel ViewModel, i la llista no es perd en girar el mòbil.
+- **ViewModel** (`MagiesViewModel` i `ArmesViewModel`): guarda la llista completa i el text del filtre. Afegir, modificar, eliminar i filtrar passen pel ViewModel, i la llista no es perd en girar el mòbil ni en canviar de secció.
+- **Modificar:** el diàleg és un `DialogFragment`, així que no es tanca en girar el mòbil.
 - **LiveData** (`magies` i `armes`): és la llista ja filtrada. El fragment l'observa i la passa a l'Adapter amb `updateList`.
 - El filtre sempre parteix de la llista completa, així que en esborrar el text tornen a sortir tots els elements.
 
