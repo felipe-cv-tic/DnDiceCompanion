@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 
 /** Adapter de la llista d'armes. */
 class ArmaAdapter(
-    private val items: MutableList<ArmaItem>,
+    private var items: List<ArmaItem>,
     private val onItemClick: (ArmaItem) -> Unit,
     private val onEditClick: (ArmaItem) -> Unit,
     private val onDeleteClick: (ArmaItem) -> Unit
@@ -66,4 +66,9 @@ class ArmaAdapter(
     }
 
     override fun getItemCount(): Int = items.size
+
+    fun updateList(newList: List<ArmaItem>) {
+        items = newList
+        notifyDataSetChanged()
+    }
 }
